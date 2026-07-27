@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="76x76" href="/static/images/Repora logo.png">
+    <link rel="icon" type="image/png" href="/static/images/Repora logo.png">
+    <title>Create Report | Repora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/create_report.css">
+</head>
+
+<body class="create-page">
+    <!-- PHASE 1: CREATE REPORT FLOW -->
+    <div class="create-hero-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- PHASE 1: CREATE REPORT FLOW -->
+    <div id="create-flow-container" class="create-container-minimal">
+        <div class="create-main-centered">
+            <!-- Header -->
+            <header class="create-header">
+                <h1>Create your report</h1>
+                <p>Choose how you want to start. Repora will generate a perfectly formatted DOCX for you.</p>
+            </header>
+
+            <!-- Step 1: Start Option Selector -->
+            <div class="step-container">
+                <div class="step-label">
+                    <div class="step-num">1</div>
+                    <h3>Choose starting method</h3>
+                </div>
+                <div class="option-grid">
+                    <!-- Option A: Upload Template -->
+                    <div class="option-card" id="card-upload-template">
+                        <div class="checkmark">✓</div>
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                        </div>
+                        <h4>Upload template or reference</h4>
+                        <p>Upload a DOCX template, PDF, or a Photo of your instructions. Repora will mimic the structure and tone.</p>
+                        <button class="btn-card">Upload File / Photo</button>
+                        <input type="file" id="file-upload-input" accept=".docx, .pdf, .png, .jpg, .jpeg" hidden>
+
+                        <div id="upload-success-indicator" class="upload-status" style="display: none;">
+                            <div class="file-info">
+                                <span id="uploaded-filename">template.docx</span>
+                                <span style="color: var(--create-accent)">✅</span>
+                            </div>
+                            <button id="btn-replace-file"
+                                style="background:none; border:none; color:var(--create-primary); font-size:0.8rem; cursor:pointer; text-decoration:underline;">Replace
+                                file</button>
+                        </div>
+                    </div>
+
+                    <!-- Option B: No Template -->
+                    <div class="option-card" id="card-no-template">
+                        <div class="checkmark">✓</div>
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                                <path d="m5 3 1 1" />
+                                <path d="m19 19 1 1" />
+                                <path d="m5 19 1-1" />
+                                <path d="m19 3 1-1" />
+                            </svg>
+                        </div>
+                        <h4>Start without a template</h4>
+                        <p>Repora creates a clean professional format automatically.</p>
+                        <button class="btn-card">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Report Details Form -->
+            <div id="details-section" class="details-form">
+                <div class="step-label">
+                    <div class="step-num">2</div>
+                    <h3>Provide report details</h3>
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Topic / Report Title</label>
+                        <input type="text" id="report-topic" placeholder="e.g. Q4 Sales Performance Report">
+                    </div>
+                    <div class="input-group">
+                        <label>Report Type</label>
+                        <select id="report-type">
+                            <option value="" disabled selected>Select report type</option>
+                            <option value="Business Report">Business Report</option>
+                            <option value="Research Paper">Research Paper</option>
+                            <option value="Proposal / Pitch">Proposal / Pitch</option>
+                            <option value="Academic Assignment">Academic Assignment</option>
+                            <option value="Compliance Report">Compliance Report</option>
+                            <option value="Meeting Summary">Meeting Summary</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Industry (Optional)</label>
+                        <select id="report-industry">
+                            <option value="" disabled selected>Select industry</option>
+                            <option value="Tech">Tech</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Education">Education</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Report Length</label>
+                        <select id="report-length">
+                            <option value="Medium (3–5 pages)">Medium (20–80 pages)</option>
+                            <option value="Short (1–2 pages)">Short (8–12 pages)</option>
+                            <option value="Long (8–12 pages)">Long (12–20 pages)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Tone</label>
+                    <div class="segmented-control" id="tone-selector">
+                        <button class="segment-btn active" data-value="Professional">Professional</button>
+                        <button class="segment-btn" data-value="Formal">Formal</button>
+                        <button class="segment-btn" data-value="Academic">Academic</button>
+                        <button class="segment-btn" data-value="Simple">Simple</button>
+                    </div>
+                </div>
+
+                <div class="advanced-section">
+                    <div class="advanced-toggle" id="toggle-advanced">
+                        <span>Show advanced settings</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </div>
+                    <div class="advanced-content" id="advanced-content">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Citation Style</label>
+                                <select id="citation-style">
+                                    <option value="APA">APA</option>
+                                    <option value="MLA">MLA</option>
+                                    <option value="Chicago">Chicago</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                                    <input type="checkbox" id="include-exec" style="width: auto;"> Include Executive
+                                    Summary
+                                </label>
+                                <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                                    <input type="checkbox" id="include-toc" style="width: auto;"> Add Table of Contents
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary CTA section -->
+                <div class="cta-section">
+                    <button id="btn-generate-main" class="btn-generate" disabled>Generate Report</button>
+
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <button id="btn-back-to-step1"
+                            style="background:none; border:none; color:var(--create-text-muted); font-size:0.9rem; cursor:pointer; text-decoration:underline;">Back
+                            to start options</button>
+                    </div>
+
+                    <div class="trust-text">
+                        ✅ Your formatting stays safe. We never overwrite your original file.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 2: THE APP (Initially Hidden) -->
+    <div class="app-container" id="app-main" style="display:none; background-color: var(--color-bg-main);">
+        <!-- Main Preview Area (LEFT) -->
+        <main class="preview-area">
+            <div class="preview-header">
+                <div class="header-left">
+                    <div class="brand-text" onclick="window.location.href='/dashboard'" style="cursor:pointer;"
+                        title="Back to Dashboard">REPORA</div>
+                    <div class="brand-separator"></div>
+                    <h2 id="report-title-display">Report</h2>
+                </div>
+                <div class="indicators">
+                    <button id="btn-toggle-copilot" class="btn-toggle-sidebar-minimal" title="Toggle Copilot Panel">
+                        <svg class="icon-sparkles" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707"
+                                stroke-dasharray="2 2" />
+                            <path d="M12 8l1.5 3.5L17 13l-3.5 1.5L12 18l-1.5-3.5L7 13l3.5-1.5z" fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="canvas-wrapper">
+                <div id="paper-view" class="paper-container">
+                    <div id="editor-canvas" class="editor-canvas" contenteditable="true"></div>
+                </div>
+                <div id="full-view" class="full-container" style="display:none;">
+                    <iframe id="pdf-frame" class="pdf-viewer" style="display:none;"></iframe>
+                    <div id="oo-container" style="display:none; width: 100%; height: 100%;">
+                        <div id="oo-placeholder"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar / Prompt Panel -->
+        <aside class="sidebar prompt-panel">
+            <div class="panel-header">
+                <div class="header-main-title">
+                    <h3>Copilot Panel</h3>
+                    <div id="report-status-badge" class="report-status-badge">
+                        <span class="status-dot">●</span>
+                        <span class="status-text">Idle</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-section">
+                <div id="selection-indicator" class="selection-info" style="display: none;">
+                    <div class="target-chip">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 8v8M8 12h8" />
+                        </svg>
+                        <span>Active Target</span>
+                    </div>
+                    <button id="btn-clear-selection" class="btn-clear">✕ Clear</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Dynamic messages will be appended here -->
+                </div>
+                <div class="chat-input-wrapper">
+                    <div class="style-presets">
+                        <span class="preset-label">Presets:</span>
+                        <div class="preset-btns">
+                            <button class="btn-preset" data-style="APA">APA</button>
+                            <button class="btn-preset" data-style="IEEE">IEEE</button>
+                            <button class="btn-preset" data-style="Modern">Modern</button>
+                            <button class="btn-preset" data-style="Formal">Formal</button>
+                        </div>
+                    </div>
+                    <div id="suggestion-container" class="suggestion-chips"></div>
+                    <div class="chat-input-area">
+                        <textarea id="chat-input" placeholder="Type a command (e.g., 'Make it more formal')"></textarea>
+                        <button id="btn-send" class="btn-icon-send">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-footer">
+                <div class="status-log" id="status-log"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-overlay" class="loading-overlay"
+        style="display:none; background: rgba(255,255,255,0.9); z-index: 5000;">
+        <div class="loader-content" style="color: var(--create-primary)">
+            <div class="spinner" style="border-top-color: var(--create-primary)"></div>
+            <h2 id="loading-text">Generating your report...</h2>
+            <p>This usually takes 10-15 seconds.</p>
+        </div>
+    </div>
+
+    <!-- OnlyOffice Integration Script -->
+    <script id="oo-script"></script>
+    <script type="module" src="/static/app.js?v=2"></script>
+</body>
+
+</html>

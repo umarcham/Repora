@@ -1,0 +1,76 @@
+# ─── Python ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# ─── Virtual Environments ──────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Environment & Secrets ─────────────────────────────
+.env
+*.env
+!.env.example
+
+# ─── Firebase / Google Cloud Service Account Keys ──────
+*-adminsdk-*.json
+*firebase*.json
+*.json
+# Keep requirements and other JSON if needed — re-add if this is too broad:
+!package.json
+
+# ─── Logs ──────────────────────────────────────────────
+*.log
+app.log
+app_debug.log
+llm_debug.log
+debug_startup.log
+server.log
+
+# ─── Generated Output ──────────────────────────────────
+Results/
+*.pdf
+*.docx
+*.odt
+
+# ─── Testing ───────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+*.pytest_cache
+
+# ─── macOS ─────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ─── IDE / Editor ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Docker ────────────────────────────────────────────
+# (Dockerfile is committed, but ignore any local override)
+docker-compose.override.yml
+
+# ─── Scratch / Debug Files ─────────────────────────────
+scratch/
+debug_mermaid.py
+reproduce_*.py
+test.mmd
+test.png
+
+# ─── Data (large files) ────────────────────────────────
+data/

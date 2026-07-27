@@ -1,0 +1,52 @@
+/* Upload Dropzone Style */
+.upload-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #94A3B8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.upload-dropzone:hover {
+    border-color: var(--color-accent);
+    background: rgba(59, 130, 246, 0.1);
+    color: white;
+}
+
+.upload-dropzone svg {
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.upload-dropzone:hover svg {
+    opacity: 1;
+    color: var(--color-accent);
+}
+
+/* Cleaner CSS Text Swap using classes */
+.upload-dropzone .default-text {
+    display: inline;
+}
+
+.upload-dropzone .hover-text {
+    display: none;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.upload-dropzone:hover .default-text {
+    display: none;
+}
+
+.upload-dropzone:hover .hover-text {
+    display: inline;
+}

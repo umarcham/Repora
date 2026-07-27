@@ -1,0 +1,264 @@
+:root {
+    --create-primary: #004D40;
+    --create-accent: #00BF9A;
+    --create-text: #1A1A1A;
+    --create-text-muted: #6B7280;
+    --create-bg: #F5F5F2;
+    /* Global warm grey/ivory background */
+    --create-border: rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--create-bg);
+    color: var(--create-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.pricing-header {
+    display: flex;
+    flex-direction: column;
+    /* Stack vertically */
+    align-items: center;
+    padding: 25px 60px 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--create-primary);
+    font-weight: 800;
+    font-size: 1.5rem;
+    /* Matched Dashboard */
+    letter-spacing: 0.1em;
+    align-self: flex-start;
+    /* Force logo to the far left */
+    margin-bottom: 40px;
+    /* Reduced margin to bring text up */
+}
+
+.brand img {
+    height: 42px;
+    /* Matched Dashboard */
+}
+
+.header-content {
+    width: 100%;
+    text-align: center;
+}
+
+.header-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+    color: #1A202C;
+    /* Deeper executive blue-grey */
+}
+
+.header-content p {
+    font-size: 1.25rem;
+    color: #4A5568;
+    /* Slightly darker subtitle for presence */
+    font-weight: 500;
+}
+
+/* Pricing Grid */
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1300px;
+    margin: 40px auto 80px;
+    padding: 0 40px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.pricing-card {
+    border-radius: 20px;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--create-border);
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+.card-top {
+    margin-bottom: 40px;
+}
+
+.plan-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 32px;
+}
+
+.price {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--create-text-muted);
+}
+
+.divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+    width: 100%;
+}
+
+.card-features {
+    flex: 1;
+}
+
+.card-features h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--create-text);
+}
+
+.card-features ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.card-features li {
+    font-size: 0.95rem;
+    color: var(--create-text-muted);
+    font-weight: 500;
+}
+
+.annual-note {
+    font-size: 0.85rem;
+    color: var(--create-text-muted);
+    font-style: normal;
+    font-weight: 500;
+}
+
+.card-footer {
+    margin-top: 40px;
+}
+
+.btn-plan {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    text-align: center;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: var(--create-primary);
+    color: white;
+}
+
+.btn-plan:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* Plan Specific Styles */
+.starter {
+    background-color: #F9F8F1;
+}
+
+.creator {
+    background-color: white;
+}
+
+.studio {
+    background-color: #F0F7F6;
+}
+
+.executive {
+    background-color: var(--create-primary);
+    color: white;
+    border: none;
+}
+
+.executive .plan-name,
+.executive .card-features h3,
+.executive .price {
+    color: white;
+}
+
+.executive .price span,
+.executive .card-features li {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.executive .divider {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.executive .btn-plan {
+    background: white;
+    color: var(--create-primary);
+}
+
+/* Featured Badge or style */
+.featured {
+    border: 2px solid var(--create-primary);
+    position: relative;
+    z-index: 2;
+}
+
+/* Footer */
+.pricing-footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--create-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+    .pricing-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .pricing-container {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-header {
+        flex-direction: column;
+        gap: 32px;
+        padding: 40px 20px;
+    }
+}

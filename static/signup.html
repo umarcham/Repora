@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="76x76" href="/static/images/Repora logo.png">
+    <link rel="icon" type="image/png" href="/static/images/Repora logo.png">
+    <title>Sign Up - Repora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F0F0F;
+            color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Video Background */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        /* Overlay to ensure text readability */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            /* Adjust opacity as needed */
+            z-index: 1;
+        }
+
+        /* Top Logo */
+        .page-logo {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 0.1em;
+            color: #E0E0E0;
+            /* Silver/Grey */
+            z-index: 10;
+            text-transform: uppercase;
+        }
+
+        /* Auth Card */
+        .auth-card {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            background: rgba(50, 50, 50, 0.3);
+            /* Slightly lighter */
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            /* Top highlight */
+            border-radius: 32px;
+            padding: 56px 48px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .auth-card h2 {
+            font-size: 1.75rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 0;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-bottom-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 32px;
+            margin-bottom: 32px;
+        }
+
+        .custom-checkbox {
+            width: 16px;
+            height: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 2px;
+            background: transparent;
+            margin-top: 2px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        input[type="checkbox"]:checked+.custom-checkbox {
+            background: white;
+            border-color: white;
+        }
+
+        input[type="checkbox"]:checked+.custom-checkbox::after {
+            content: '✓';
+            color: black;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .checkbox-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.4;
+        }
+
+        .checkbox-label a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: white;
+            height: 48px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .error-message {
+            color: #ff5252;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Footer Link */
+        .auth-footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .auth-footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Bottom Text */
+        .bottom-tagline {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            color: #C8B06C;
+            /* Muted Gold */
+            font-size: 2rem;
+            /* Larger text */
+            font-weight: 300;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Video Background -->
+    <video class="video-bg" autoplay muted loop playsinline>
+        <source src="/static/videos/default.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="video-overlay"></div>
+
+    <!-- Centered Logo -->
+    <div class="page-logo">REPORA</div>
+
+    <!-- Auth Card -->
+    <div class="auth-card">
+        <h2>Create your account</h2>
+
+        <form id="signup-form">
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="name" class="form-input" required>
+            </div>
+
+            <div class="input-group">
+                <label>Work email</label>
+                <input type="email" id="email" class="form-input" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" class="form-input" required minlength="6">
+            </div>
+
+            <label class="checkbox-group">
+                <input type="checkbox" required>
+                <div class="custom-checkbox"></div>
+                <div class="checkbox-label">
+                    You must accept <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+                </div>
+            </label>
+
+            <button type="submit" class="btn-submit">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="opacity:0.8;">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+            <div id="error-msg" class="error-message"></div>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="/login">log in</a>
+        </div>
+    </div>
+
+    <!-- Bottom Tagline -->
+    <div class="bottom-tagline">Designed for interaction</div>
+
+    <script type="module">
+        import { auth, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "/static/js/firebase-config.js";
+
+        const signupForm = document.getElementById('signup-form');
+        const errorMsg = document.getElementById('error-msg');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) window.location.href = "/dashboard";
+        });
+
+        signupForm.onsubmit = async (e) => {
+            e.preventDefault();
+            errorMsg.style.display = 'none';
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(userCredential.user, { displayName: name });
+            } catch (error) {
+                errorMsg.textContent = error.message;
+                errorMsg.style.display = 'block';
+            }
+        };
+    </script>
+</body>
+
+</html>

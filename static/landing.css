@@ -1,0 +1,854 @@
+/* 
+   REPORA AI - CREATIUM INSPIRED THEME
+   Style: Dark, Cinematic, Glasmorphism, Futuristic
+   Palette: Black (#000), Dark Overlay, White Text, Glass Elements
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --color-bg-dark: #050505;
+    --color-text-white: #FFFFFF;
+    --color-text-gray: #A3A3A3;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: 16px;
+    --nav-radius: 100px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-white);
+    overflow-x: hidden;
+}
+
+/* --- Immersive Hero --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    /* CORRECTED PATH: images/ is relative to static/landing.css */
+    background-color: #000;
+    /* Video is now handled by .hero-video HTML element */
+    overflow: hidden;
+    /* Ensure video doesn't spill */
+}
+
+/* Dark Overlay for Readability */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.2) 0%,
+            rgba(0, 0, 0, 0.5) 50%,
+            rgba(0, 0, 0, 0.8) 100%);
+    z-index: 1;
+}
+
+/* Video Background */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 1.0;
+    /* Full brightness */
+}
+
+/* --- Floating Navbar (Pill) --- */
+.nav-wrapper {
+    position: fixed;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: 100%;
+    max-width: 650px;
+    /* Increased for more breathing room */
+    padding: 0 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.7);
+    /* Darker */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* More subtle */
+    border-radius: 100px;
+    padding: 8px 12px 8px 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.btn-nav-cta {
+    background: white;
+    color: black;
+    padding: 8px 18px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: transform 0.2s;
+}
+
+.btn-nav-cta:hover {
+    transform: scale(1.02);
+}
+
+/* --- Hero Content --- */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 24px;
+    /* Removed margin-top hack */
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: white;
+    /* Fallback */
+    /* Removed gradients for safety - just pure white for high contrast */
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating Badge at Bottom */
+.product-hunt-badge {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, -10px);
+    }
+}
+
+.badge-rank {
+    background: #FF6154;
+    /* Product Hunt Orange */
+    color: white;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.scroll-indicator svg {
+    width: 24px;
+    height: 24px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    color: rgba(255, 255, 255, 0.5);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+
+    40% {
+        transform: translate(-50%, -10px);
+    }
+
+    60% {
+        transform: translate(-50%, -5px);
+    }
+}
+
+/* --- Content Sections (Creatium Style: Light Cream) --- */
+.section {
+    padding: 120px 24px;
+    background-color: #FDFCF6;
+    /* Cream White */
+    color: #0F3F3F;
+    /* Dark Green/Teal */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.bullet-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #3F5F5F;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* Typography Updates for Content */
+h2 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #0B3B3B;
+    letter-spacing: -0.03em;
+    text-align: center;
+}
+
+p {
+    font-size: 1.25rem;
+    color: #3F5F5F;
+    /* Muted Green */
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto 64px;
+    text-align: center;
+}
+
+/* Force Left Align for Split Sections */
+.section-text {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.section-text h2,
+.section-text p {
+    text-align: left;
+    margin-left: 0;
+    max-width: 100%;
+}
+
+/* Fix Distorted Icons Globally */
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.icon-check,
+.icon-x,
+.use-case-icon svg,
+.feature-icon svg {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    /* Prevent crushing */
+}
+
+.icon-x {
+    color: #EF4444;
+    /* Red for errors */
+}
+
+.icon-check {
+    color: #10B981;
+    /* Green for success */
+}
+
+/* Feature Box / "Go from watching to coaching" Card */
+.feature-box {
+    background: #FFFFFF;
+    border-radius: 40px;
+    /* Big rounding */
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    /* Soft shadow */
+    margin-bottom: 80px;
+    align-items: center;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.feature-content {
+    padding: 64px;
+    text-align: left;
+}
+
+.feature-content h3 {
+    font-size: 2.5rem;
+    color: #0F3F3F;
+    margin-bottom: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.feature-content p {
+    text-align: left;
+    margin: 0;
+    font-size: 1.1rem;
+    color: #5A7A7A;
+}
+
+.feature-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 500px;
+}
+
+/* Trust Section */
+.trust-section {
+    padding: 60px 0;
+    background-color: #FDFCF6;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.trust-text {
+    text-align: center;
+    color: #8A9A9A;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 32px;
+}
+
+.trust-logos {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    opacity: 0.5;
+    flex-wrap: wrap;
+    font-weight: 600;
+    color: #0F3F3F;
+    font-size: 1.2rem;
+}
+
+/* Use Cases Grid */
+.use-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.use-case-card {
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s;
+}
+
+.use-case-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.use-case-icon {
+    width: 48px;
+    height: 48px;
+    background: #EAF4F4;
+    /* Light teal bg */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: #0F3F3F;
+}
+
+.use-case-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: #0F3F3F;
+}
+
+.use-case-card p {
+    text-align: left;
+    margin: 0;
+}
+
+/* Feature Icons Grid (Bottom) */
+/* --- Features (Green Section) --- */
+.features-section {
+    background-color: #0F3F3F;
+    /* Keep Dark Green */
+    color: white;
+    padding: 100px 0;
+}
+
+.features-section h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 32px;
+    border-radius: 24px;
+    height: 100%;
+    /* Uniform height */
+}
+
+.feature-card h3 {
+    color: white;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: left;
+    margin: 0;
+    font-size: 1rem;
+    max-width: 100%;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: white;
+}
+
+/* --- Pricing (Creatium Multi-Color) --- */
+.pricing-section {
+    background-color: #FDFCF6;
+    padding: 100px 0;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+    align-items: stretch;
+}
+
+/* Base Card Style */
+.pricing-card {
+    padding: 48px 32px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    box-shadow: none;
+    /* Flat look */
+    transition: transform 0.2s;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Card Variants */
+/* Card 1: Beige (Starter) */
+.pricing-card:nth-child(1) {
+    background-color: #FBF7E8;
+    color: #0F3F3F;
+}
+
+/* Card 2: Light Blue (Pro) */
+.pricing-card:nth-child(2) {
+    background-color: #E3F3F6;
+    color: #0F3F3F;
+}
+
+/* Card 3: Dark Teal (Team/Enterprise) */
+.pricing-card:nth-child(3) {
+    background-color: #1D4141;
+    color: #FFFFFF;
+}
+
+.pricing-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    font-weight: 500;
+    /* Inherits color */
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 400;
+    /* Thinner font like reference */
+    margin: 0 0 32px 0;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.7;
+    display: block;
+    margin-top: 8px;
+}
+
+/* "What's included" label */
+.pricing-features::before {
+    content: "What's included:";
+    display: block;
+    font-weight: 600;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}
+
+.pricing-features {
+    list-style: none;
+    margin-bottom: 48px;
+    flex-grow: 1;
+}
+
+.pricing-features li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* Override colors for Dark Card */
+.pricing-card:nth-child(3) .price,
+.pricing-card:nth-child(3) .pricing-header h3 {
+    color: white;
+}
+
+/* Buttons */
+.pricing-card .btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 8px;
+    /* Rounded rect */
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    margin-top: auto;
+}
+
+/* Beige/Blue Card Buttons -> Black */
+.pricing-card:nth-child(1) .btn,
+.pricing-card:nth-child(2) .btn {
+    background-color: #000000;
+    color: white;
+}
+
+/* Dark Card Button -> White */
+.pricing-card:nth-child(3) .btn {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+
+/* --- How It Works Fix --- */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 80px;
+}
+
+.step-item {
+    text-align: left;
+    min-width: 0;
+}
+
+.step-num {
+    display: inline-flex;
+    width: 64px;
+    height: 64px;
+    background: #0F3F3F;
+    color: white;
+    border-radius: 20px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin-bottom: 32px;
+}
+
+.step-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    color: #0F3F3F;
+}
+
+.step-item p {
+    color: #5A7A7A;
+    text-align: left;
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+/* --- Product Hunt Badge --- */
+/* --- Custom Feature Badge (Floating) --- */
+.custom-feature-badge {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(15, 20, 25, 0.9) !important;
+    /* Dark backdrop */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 12px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+    text-decoration: none;
+    max-width: 400px;
+}
+
+.custom-feature-badge:hover {
+    transform: translateY(-5px);
+}
+
+.badge-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    background: linear-gradient(135deg, #FFD700, #FDB931);
+    /* Gold gradient */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4B3621;
+    font-weight: 800;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-label {
+    color: #A3A3A3;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.badge-title {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+
+
+
+/* --- Footer (Creatium Big Text) --- */
+.footer {
+    position: relative;
+    padding: 80px 24px 0;
+    /* Padding top, side, 0 bottom */
+    background-color: #0D2B2B;
+    /* Dark Deep Teal */
+    color: white;
+    overflow: hidden;
+    /* Crop text */
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15vh;
+    /* Space for the big text */
+    position: relative;
+    z-index: 10;
+}
+
+.footer-info h4 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.footer-info p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    text-align: left;
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Massive Background Text */
+.footer-big-text {
+    font-size: 22vw;
+    /* Massive */
+    font-weight: 800;
+    text-align: center;
+    line-height: 0.75;
+    color: rgba(255, 255, 255, 0.05);
+    /* Subtle transparent */
+    user-select: none;
+    pointer-events: none;
+    display: block;
+    width: 100%;
+    margin-bottom: -4vw;
+    /* Tuck bottom */
+}
+
+.copyright {
+    text-align: center;
+    color: #525252;
+    font-size: 0.875rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 32px;
+}
+
+/* --- CTA Section --- */
+.cta-section {
+    background: #0F3F3F;
+    padding: 120px 0;
+    text-align: center;
+    color: white;
+}
+
+.cta-content h2 {
+    color: white;
+    /* Fix contrast */
+    margin-bottom: 24px;
+}
+
+.cta-content p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 48px;
+}

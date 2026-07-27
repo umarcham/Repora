@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Repora Studio</title>
+    <link rel="icon" type="image/png" href="/static/images/Repora logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/settings.css">
+</head>
+
+<body class="settings-page">
+    <aside class="sidebar">
+        <a href="/" class="sidebar-brand">
+            <img src="/static/images/Repora logo.png" alt="Repora Logo" class="sidebar-logo-img">
+            <span class="sidebar-logo">REPORA</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="user-profile" id="profile-trigger">
+            <div class="user-info-text">
+                <span class="user-name">Sufiyan's studio</span>
+                <span class="user-email">sufyaancham@gmail.com</span>
+            </div>
+            <svg class="profile-arrow" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+
+            <!-- Profile Dropdown Menu -->
+            <div class="profile-dropdown" id="profile-dropdown">
+                <div class="dropdown-header">
+                    <div class="avatar-circle">SC</div>
+                    <div class="header-text">
+                        <span class="header-name">Sufiyan Chamadiya</span>
+                        <span class="header-email">sufyaancham@gmail.com</span>
+                    </div>
+                </div>
+                <div class="dropdown-section">
+                    <span class="section-label">Studio</span>
+                    <a href="#" class="dropdown-item active">
+                        <span class="item-text">Sufiyan's studio</span>
+                        <svg class="check-icon" width="16" height="16" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-links">
+                    <a href="/analytics" class="dropdown-link">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                        Analytics
+                    </a>
+                    <a href="/settings" class="dropdown-link">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                        Terms and conditions
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <a href="/app" class="btn-sidebar-create">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Create new report
+        </a>
+
+        <nav class="nav-links">
+            <a href="/dashboard" class="nav-link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
+                </svg>
+                My creations
+            </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <footer class="sidebar-footer">
+            <a href="/pricing" class="nav-link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                    </path>
+                </svg>
+                Pricing
+            </a>
+            <a href="#" class="nav-link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
+                    </path>
+                </svg>
+                Support
+            </a>
+            <a href="/" class="nav-link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                    </path>
+                </svg>
+                Log out
+            </a>
+        </footer>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <h1>Settings</h1>
+            <p>Manage your account, billing, privacy, and workspace preferences.</p>
+        </header>
+
+        <div class="settings-grid">
+            <section class="settings-card">
+                <h2 class="card-title">Workspace & Account</h2>
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" value="Sufiyan Chamadiya">
+                </div>
+                <div class="form-group">
+                    <label for="email-address">Email Address</label>
+                    <div class="input-with-action">
+                        <input type="email" id="email-address" value="sufyaancham@gmail.com" readonly>
+                        <button class="btn-secondary">Change</button>
+                    </div>
+                    <p class="form-note">Changing email requires verification.</p>
+                </div>
+                <div class="form-group">
+                    <label for="workspace-name">Workspace Name</label>
+                    <input type="text" id="workspace-name" value="Sufiyan's studio">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" id="save-account">Save Changes</button>
+                </div>
+            </section>
+
+            <section class="settings-card">
+                <h2 class="card-title">Usage & Billing</h2>
+                <div class="billing-summary">
+                    <div class="billing-stat">
+                        <span class="stat-label">Current Credit Balance</span>
+                        <span class="stat-value">450</span>
+                    </div>
+                    <div class="billing-stat">
+                        <span class="stat-label">Credits Used This Month</span>
+                        <span class="stat-value">120</span>
+                    </div>
+                    <div class="billing-stat">
+                        <span class="stat-label">Total Reports Generated</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary">Buy Credits</button>
+                    <a href="/pricing" class="btn-secondary-link">View Pricing</a>
+                </div>
+            </section>
+
+            <section class="settings-card">
+                <h2 class="card-title">Preferences & Alerts</h2>
+                <div class="toggle-list">
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-label">Report generation completed</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-label">Draft ready for review</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-label">Low credit warning</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-label">Product updates</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-card">
+                <h2 class="card-title">Data Control & Privacy</h2>
+                <div class="privacy-options">
+                    <div class="option-item">
+                        <div class="option-info">
+                            <span class="option-label">Export my data</span>
+                            <p class="option-desc">Download a ZIP of all reports and metadata.</p>
+                        </div>
+                        <button class="btn-secondary">Export ZIP</button>
+                    </div>
+                    <div class="option-item">
+                        <div class="option-info">
+                            <span class="option-label">Report visibility default</span>
+                        </div>
+                        <select class="form-select">
+                            <option value="private" selected>Private</option>
+                            <option value="shareable">Shareable link</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions" style="margin-top: 24px;">
+                    <button class="btn-outline-danger" id="init-delete-reports">Delete all reports</button>
+                </div>
+            </section>
+
+            <section class="settings-card danger-zone">
+                <h2 class="card-title">Danger Zone</h2>
+                <p class="danger-desc">Actions in this section are permanent and cannot be undone.</p>
+                <div class="danger-actions">
+                    <div class="danger-item">
+                        <div class="danger-info">
+                            <span class="danger-label">Delete Workspace</span>
+                            <p class="danger-note">Removing the workspace will delete all shared documents.</p>
+                        </div>
+                        <button class="btn-danger" id="init-delete-workspace">Delete Workspace</button>
+                    </div>
+                    <div class="danger-item">
+                        <div class="danger-info">
+                            <span class="danger-label">Delete Account</span>
+                            <p class="danger-note">Permanently remove your account and all personal data.</p>
+                        </div>
+                        <button class="btn-danger" id="init-delete-account-final">Delete Account</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Confirmation Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <h3 id="modal-title">Confirm Action</h3>
+            <p id="modal-desc">Are you sure you want to proceed?</p>
+            <div id="confirmation-input-container" style="display: none; margin-top: 16px;">
+                <p class="input-label">Type <span id="confirm-string" style="font-weight: 700; color: #DC2626;"></span>
+                    to confirm:</p>
+                <input type="text" id="confirm-input" class="confirm-input" placeholder="">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn-danger" id="modal-confirm" disabled>Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/settings.js"></script>
+</body>
+
+</html>
