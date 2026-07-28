@@ -322,9 +322,9 @@ This project is licensed under the **MIT License**. See [`LICENSE`](LICENSE) for
 
 ## 👤 Author
 
-**umarcham**
+**Sufyan Chamadia**
 
-[![GitHub](https://img.shields.io/badge/GitHub-SufyanChamadia-181717?style=flat&logo=github)](https://github.com/SufyanChamadia)
+[![GitHub](https://img.shields.io/badge/GitHub-SufyanChamadia-181717?style=flat&logo=github)](https://github.com/umarcham)
 
 ---
 
