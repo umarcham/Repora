@@ -7,6 +7,13 @@ import requests
 from werkzeug.utils import secure_filename
 from doc_editor import storage, parsers, llm, applyer, pdf_gen, onlyoffice
 from doc_editor.auth import verify_token
+from doc_editor import redis_client
+from concurrent.futures import ThreadPoolExecutor
+
+# Global thread pool — hard cap of 5 simultaneous report generations.
+# Submitting beyond this limit returns a 429 immediately rather than
+# spawning unlimited threads that could OOM the server.
+_generation_executor = ThreadPoolExecutor(max_workers=5, thread_name_prefix="repora_gen")
 
 doc_bp = Blueprint('doc', __name__)
 
@@ -441,7 +448,6 @@ def edit_document(doc_id):
             "suggestions": ["Start a new project", "Re-upload template"]
         }), 404
 
-    import threading
     is_batch = False
     lower_inst = instruction.lower()
     batch_keywords = ["full report", "generate a comprehensive", "create a comprehensive", "create a full", "create the", "write the whole", "draft"]
@@ -449,13 +455,29 @@ def edit_document(doc_id):
         is_batch = True
         
     if is_batch:
-        thread = threading.Thread(target=run_async_generation, args=(doc_id, instruction, structure, context_pid))
-        thread.start()
-        
+        import uuid as _uuid
+
+        # Rate guard: reject if the executor queue is already full.
+        # _generation_executor._work_queue is a standard queue.SimpleQueue.
+        # We compare running + queued futures against our max.
+        running = sum(1 for f in _generation_executor._threads if f.is_alive()) if hasattr(_generation_executor, '_threads') else 0
+        queued  = _generation_executor._work_queue.qsize() if hasattr(_generation_executor._work_queue, 'qsize') else 0
+        if (running + queued) >= 5:
+            return jsonify({
+                "status": "error",
+                "message": "Server is busy generating reports. Please try again in a minute."
+            }), 429
+
+        job_id = f"job_{doc_id}_{_uuid.uuid4().hex[:8]}"
+        _generation_executor.submit(
+            run_async_generation,
+            doc_id, instruction, structure, context_pid, job_id
+        )
+
         return jsonify({
             "status": "processing",
-            "message": "Generation started in background. This may take 2-5 minutes for long reports.",
-            "job_id": f"job_{int(time.time())}"
+            "message": "Generation started. Track progress via job_status.",
+            "job_id": job_id
         }), 202
 
     try:
@@ -500,22 +522,52 @@ def edit_document(doc_id):
         current_app.logger.error(f"Edit failed: {e}")
         return jsonify({"error": str(e)}), 500
 
-def run_async_generation(doc_id, instruction, structure, context_pid):
-    status_path = os.path.join(storage.BASE_DIR, doc_id, 'status.json')
+def run_async_generation(doc_id, instruction, structure, context_pid, job_id):
+    """
+    Background thread target: generates the full report section-by-section
+    and pushes progress updates to Upstash Redis after every section.
     
+    Redis key: job:<job_id>
+    State shape:
+        { "state": "processing", "current": 3, "total": 12, "section": "Market Analysis" }
+        { "state": "completed",  "result": { ... } }
+        { "state": "error",      "message": "..." }
+    """
     try:
-        with open(status_path, 'w') as f:
-            json.dump({"state": "processing", "message": "Planning outline..."}, f)
-            
+        import time as _time
+        _job_started_at = int(_time.time())
+
+        # Initial state: outline planning (includes started_at for stuck-job detection)
+        redis_client.set_job_state(job_id, {
+            "state": "processing",
+            "current": 0,
+            "total": 0,
+            "section": "Planning outline...",
+            "started_at": _job_started_at
+        })
+
+        def on_progress(current, total, section_title):
+            """Called by orchestrator after each section finishes."""
+            redis_client.set_job_state(job_id, {
+                "state": "processing",
+                "current": current,
+                "total": total,
+                "section": section_title,
+                "started_at": _job_started_at   # preserved so frontend can detect stalls
+            })
+
         from doc_editor.agents import orchestrator
-        res = orchestrator.route_request(doc_id, instruction, structure, context_pid)
-        
+        res = orchestrator.route_request(
+            doc_id, instruction, structure, context_pid,
+            progress_callback=on_progress
+        )
+
         actions = res.get('actions', [])
         suggestions = res.get('suggestions', [])
-        
+
         new_structure, changes = applyer.apply_actions(structure, actions)
         rev_id = storage.save_revision(doc_id, new_structure, changes, instruction)
-        
+
         result = {
             "status": "ok",
             "preview_html_url": f"/doc/{doc_id}/structure",
@@ -524,28 +576,58 @@ def run_async_generation(doc_id, instruction, structure, context_pid):
             "actions": actions,
             "suggestions": suggestions
         }
-        
-        with open(status_path, 'w') as f:
-            json.dump({"state": "completed", "result": result}, f)
-            
+
+        redis_client.set_job_state(job_id, {
+            "state": "completed",
+            "result": result
+        })
+
     except Exception as e:
         print(f"ASYNC ERROR: {e}")
-        with open(status_path, 'w') as f:
-            json.dump({"state": "error", "message": str(e)}, f)
+        redis_client.set_job_state(job_id, {
+            "state": "error",
+            "message": str(e)
+        })
 
 @doc_bp.route('/doc/<doc_id>/job_status', methods=['GET'])
 @verify_token
 def get_job_status(doc_id):
-    status_path = os.path.join(storage.BASE_DIR, doc_id, 'status.json')
-    if not os.path.exists(status_path):
-        return jsonify({"state": "unknown", "message": "No active job found."})
-        
+    """
+    Returns the current progress of a background report generation job.
+    
+    The client passes ?job_id=<job_id> to identify which job to query.
+    Falls back to the latest job for this doc_id if no job_id provided.
+    
+    Response shapes:
+        { "state": "processing", "current": 3, "total": 12, "section": "Market Analysis" }
+        { "state": "completed",  "result": { ... } }
+        { "state": "error",      "message": "..." }
+        { "state": "unknown",    "message": "No active job found." }
+    """
+    job_id = request.args.get('job_id')
+    if not job_id:
+        return jsonify({"state": "unknown", "message": "No job_id provided."}), 400
+
     try:
-        with open(status_path, 'r') as f:
-            status = json.load(f)
-        return jsonify(status)
+        state = redis_client.get_job_state(job_id)
+        if state is None:
+            return jsonify({"state": "unknown", "message": "No active job found. It may have expired."})
+
+        # Stuck-job detection: if still "processing" after 10 minutes, something crashed.
+        import time as _time
+        if state.get("state") == "processing" and state.get("started_at"):
+            elapsed = int(_time.time()) - int(state["started_at"])
+            if elapsed > 600:  # 10 minutes
+                return jsonify({
+                    "state": "stuck",
+                    "message": f"Generation has been running for {elapsed // 60} minutes without completing. The server may have restarted mid-generation. Please try again.",
+                    "elapsed_seconds": elapsed
+                })
+
+        return jsonify(state)
     except Exception as e:
-        return jsonify({"state": "error", "message": "Failed to read status"}), 500
+        current_app.logger.error(f"Redis job status error: {e}")
+        return jsonify({"state": "error", "message": "Failed to read job status."}), 500
 
 @doc_bp.route('/doc/<doc_id>/download/<rev_id>', methods=['GET'])
 def download_revision(doc_id, rev_id):

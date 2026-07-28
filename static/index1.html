@@ -288,6 +288,39 @@
         <div class="loader-content" style="color: var(--create-primary)">
             <div class="spinner" style="border-top-color: var(--create-primary)"></div>
             <h2 id="loading-text">Generating your report...</h2>
+
+        <!-- ── Background Job Progress Bar ──────────────────────────────── -->
+        <div id="generation-progress" style="display:none; width:100%; max-width:480px; margin:20px auto 0;">
+          <p id="generation-progress-label" style="
+              font-size: 0.85rem;
+              color: rgba(255,255,255,0.75);
+              margin-bottom: 10px;
+              text-align: center;
+              min-height: 1.2em;
+          ">Planning outline...</p>
+          <div style="
+              background: rgba(255,255,255,0.15);
+              border-radius: 999px;
+              height: 10px;
+              overflow: hidden;
+              width: 100%;
+          ">
+            <div id="generation-progress-bar" style="
+                height: 100%;
+                width: 0%;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #6C63FF, #a78bfa);
+                transition: width 0.5s ease;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                padding-right: 6px;
+                font-size: 0.7rem;
+                color: white;
+                font-weight: 600;
+            ">0%</div>
+          </div>
+        </div>
             <p>This usually takes 10-15 seconds.</p>
         </div>
     </div>

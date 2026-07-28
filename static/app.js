@@ -310,7 +310,9 @@ async function resumeDocument(docId) {
             if (statusData.state === 'processing') {
                 appendMessage(`Drafting your ${data.metadata?.report_type || 'report'}... (this may take up to a minute)`, 'ai');
                 updateReportStatus('generating', 'Building...');
-                pollJobStatus();
+                // Extract job_id from 202 response and pass it to the poller
+            const jobId = data.job_id || null;
+            pollJobStatus(jobId);
             }
         }
     } catch (err) {
@@ -361,11 +363,21 @@ async function sendEditRequest(instruction) {
             })
         });
 
+        // Handle 429: server thread pool is full
+        if (res.status === 429) {
+            setChatLoading(false);
+            appendMessage('⚠️ The server is busy generating other reports. Please try again in a minute.', 'ai-error');
+            updateReportStatus('warning', 'Server Busy');
+            return;
+        }
+
         const data = await res.json();
 
         if (res.status === 202) {
-            appendMessage("Large report detected. Generating...", "ai");
-            pollJobStatus();
+            appendMessage("Large report detected. Generating in background...", "ai");
+            // Pass the job_id so pollJobStatus can query the right Redis key
+            const jobId = data.job_id || null;
+            pollJobStatus(jobId);
             return;
         }
 
@@ -392,27 +404,78 @@ async function sendEditRequest(instruction) {
     }
 }
 
-async function pollJobStatus() {
+async function pollJobStatus(jobId) {
+    // ── Show the progress bar UI ─────────────────────────────────────────────
+    const progressContainer = document.getElementById('generation-progress');
+    const progressBar       = document.getElementById('generation-progress-bar');
+    const progressLabel     = document.getElementById('generation-progress-label');
+
+    if (progressContainer) progressContainer.style.display = 'block';
+    if (progressBar)       { progressBar.style.width = '0%'; progressBar.textContent = '0%'; }
+    if (progressLabel)     progressLabel.textContent = 'Planning outline...';
+
+    const jobQuery = jobId ? `?job_id=${encodeURIComponent(jobId)}` : '';
+
     const interval = setInterval(async () => {
         try {
             const headers = await getAuthHeader();
-            const res = await fetch(`/doc/${state.docId}/job_status`, { headers });
+            const res = await fetch(`/doc/${state.docId}/job_status${jobQuery}`, { headers });
             const status = await res.json();
 
-            if (status.state === 'completed') {
+            if (status.state === 'processing') {
+                // ── Update progress bar ──────────────────────────────────────
+                const current = status.current || 0;
+                const total   = status.total   || 0;
+                const section = status.section || 'Working...';
+
+                if (total > 0) {
+                    const pct = Math.round((current / total) * 100);
+                    if (progressBar) {
+                        progressBar.style.width  = `${pct}%`;
+                        progressBar.textContent  = `${pct}%`;
+                    }
+                    if (progressLabel) {
+                        progressLabel.textContent =
+                            `Writing section ${current} of ${total}: "${section}"`;
+                    }
+                } else {
+                    if (progressLabel) progressLabel.textContent = section;
+                }
+
+            } else if (status.state === 'completed') {
                 clearInterval(interval);
+                // Fill bar to 100% before hiding
+                if (progressBar)   { progressBar.style.width = '100%'; progressBar.textContent = '100%'; }
+                if (progressLabel) progressLabel.textContent = '✅ Report ready!';
+                setTimeout(() => {
+                    if (progressContainer) progressContainer.style.display = 'none';
+                }, 2000);
                 setChatLoading(false);
                 handleEditSuccess(status.result);
+
+            } else if (status.state === 'stuck') {
+                clearInterval(interval);
+                if (progressContainer) progressContainer.style.display = 'none';
+                setChatLoading(false);
+                appendMessage(
+                    `⏱️ Generation seems to have stalled (${Math.round((status.elapsed_seconds || 0) / 60)} min). ` +
+                    `This can happen after a server restart. Please try generating again.`,
+                    'ai-error'
+                );
+                updateReportStatus('warning', 'Stalled');
+
             } else if (status.state === 'error') {
                 clearInterval(interval);
+                if (progressContainer) progressContainer.style.display = 'none';
                 setChatLoading(false);
                 appendMessage(`⚠️ Error: ${status.message}`, 'ai-error');
                 updateReportStatus('warning', 'Error');
+
             }
         } catch (err) {
             console.error("Polling error", err);
         }
-    }, 3000);
+    }, 2500);
 }
 
 
