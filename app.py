@@ -42,7 +42,35 @@ def create_app():
 
     @app.route('/health')
     def health():
-        return jsonify({"status": "ok"})
+        """
+        Production health check. Returns 200 only if ALL critical services are up.
+        Checks: Flask app, Upstash Redis connectivity.
+        Used by Cloud Run / load balancers to decide whether to send traffic.
+        """
+        import time
+        checks = {"status": "ok", "timestamp": int(time.time()), "services": {}}
+
+        # ── Redis check ─────────────────────────────────────────────────────
+        try:
+            from doc_editor import redis_client
+            r = redis_client.get_redis()
+            r.set("repora:health:ping", "1")
+            val = r.get("repora:health:ping")
+            r.delete("repora:health:ping")
+            checks["services"]["redis"] = "ok" if val else "error"
+        except Exception as e:
+            app.logger.error(f"Health check — Redis FAILED: {e}")
+            checks["services"]["redis"] = f"error: {str(e)[:80]}"
+            checks["status"] = "degraded"
+
+        # ── Gemini API key present (not connectivity, just config) ───────────
+        import os
+        checks["services"]["gemini_key"] = "ok" if os.environ.get("GEMINI_API_KEY") else "missing"
+        if checks["services"]["gemini_key"] == "missing":
+            checks["status"] = "degraded"
+
+        http_status = 200 if checks["status"] == "ok" else 503
+        return jsonify(checks), http_status
 
     return app
 

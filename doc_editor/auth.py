@@ -21,7 +21,7 @@ def verify_token(f):
     def decorated_function(*args, **kwargs):
         # LOCAL_DEV Bypass
         if os.environ.get("LOCAL_DEV") == "true":
-            print("AUTH: LOCAL_DEV bypass enabled. Skipping token verification.")
+            logger.debug("AUTH: LOCAL_DEV bypass — skipping token verification")
             request.user = {"email": "local-dev@example.com", "uid": "local-dev-user"}
             return f(*args, **kwargs)
 
@@ -31,11 +31,11 @@ def verify_token(f):
         
         id_token = auth_header.split('Bearer ')[1]
         try:
-            print("DEBUG: Verifying ID token...")
+            logger.debug("Verifying Firebase ID token...")
             # Verify the ID token
             decoded_token = firebase_auth.verify_id_token(id_token)
             request.user = decoded_token # Attach user info to request
-            print("DEBUG: ID token verified")
+            logger.debug("Firebase ID token verified successfully")
         except Exception as e:
             logger.error(f"Token verification failed: {e}")
             return jsonify({"error": "Unauthorized: Invalid token"}), 401

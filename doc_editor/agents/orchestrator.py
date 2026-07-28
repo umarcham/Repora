@@ -1,7 +1,10 @@
 import json
+import logging
 from doc_editor import llm
 from doc_editor import storage
 from doc_editor import applyer
+
+logger = logging.getLogger(__name__)
 
 def route_request(doc_id, instruction, full_structure, context_pid=None, progress_callback=None):
     """
@@ -81,7 +84,7 @@ def handle_batch_generation(doc_id, instruction, full_structure, reference_text,
     """
     from doc_editor.agents.section_agent import plan_outline, handle_section
     
-    print(f"DEBUG: Starting Batch Generation for: {instruction}")
+    logger.info(f"Starting batch generation — instruction length: {len(instruction)} chars")
     
     # 1. Plan the outline
     metadata = storage.get_metadata(doc_id)
@@ -89,14 +92,14 @@ def handle_batch_generation(doc_id, instruction, full_structure, reference_text,
     report_length = metadata.get('length', 'Medium') if metadata else 'Medium'
     
     outline = plan_outline(instruction, reference_text, report_type=report_type, report_length=report_length)
-    print(f"DEBUG: Planned Outline length: {len(outline)}")
+    logger.info(f"Planned outline: {len(outline)} sections")
     
     # Safety limit: Increased to allow for 50-page reports
     limit = 50 if "long" in instruction.lower() or "8-12" in instruction.lower() else 20
     
     active_outline = outline[:limit]
     if len(outline) > limit:
-        print(f"DEBUG: Truncating outline from {len(outline)} to {limit} for batch stability.")
+        logger.warning(f"Truncating outline from {len(outline)} to {limit} sections for stability")
     
     total_sections = len(active_outline)
     
@@ -115,7 +118,7 @@ def handle_batch_generation(doc_id, instruction, full_structure, reference_text,
     
     # 3. Iterate through planned sections
     for idx, section_title in enumerate(active_outline):
-        print(f"DEBUG: Generating section: {section_title}")
+        logger.info(f"Generating section: {section_title!r}")
         
         # Notify progress BEFORE starting the section so the UI shows "Writing X..."
         if progress_callback:
@@ -136,7 +139,7 @@ def handle_batch_generation(doc_id, instruction, full_structure, reference_text,
         try:
             current_structure, _ = applyer.apply_actions(current_structure, actions)
         except Exception as e:
-            print(f"DEBUG: Local structure update failed during batch: {e}")
+            logger.warning(f"Local structure update failed during batch: {e}")
     
     # Filter for strings only to prevent "unhashable type: dict" error
     safe_suggestions = [s for s in all_suggestions if isinstance(s, str)]

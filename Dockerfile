@@ -32,4 +32,7 @@ EXPOSE 8080
 # Run gunicorn
 # 1 worker usually enough for demo, maybe 2. 
 # Timeout increased because PDF generation / LLM calls can be slow.
-CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 --timeout 120 app:app
+# 2 workers × 4 threads = handles 8 concurrent requests
+# gthread = I/O-friendly worker class (non-blocking for LLM/GCS calls)
+# --log-level info = structured logs visible in Cloud Logging
+CMD exec gunicorn --bind :$PORT --workers 2 --threads 4 --worker-class gthread --timeout 120 --log-level info app:app

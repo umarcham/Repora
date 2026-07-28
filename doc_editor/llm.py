@@ -1,13 +1,17 @@
 import os
+import logging
 import requests
 import json
+import time
 from typing import List
 
 # --- CONFIG ---
-GEMINI_API_KEY = "GEMINI_API_KEY"
+logger = logging.getLogger(__name__)
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL_NAME = "gemini-3-flash-preview"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_NAME}:generateContent?key={GEMINI_API_KEY}"
-DEBUG_LOG = False
+DEBUG_LOG = os.environ.get("LLM_DEBUG", "false").lower() == "true"  # opt-in via env var
 
 # Robust parsing for JSON object with { "actions": [...], "suggestions": [...] }
 def extract_json(text):
@@ -259,11 +263,14 @@ def get_edit_actions(instruction, full_structure, context_pid=None, custom_syste
 
     max_retries = 3
     last_error = "Unknown Error"
-    
-    import time
+    BASE_BACKOFF = 2  # seconds — doubles each retry: 2, 4, 8
+
     for attempt in range(max_retries):
-        time.sleep(4) # Rate limit for free tier
-        
+        # Exponential backoff: wait before every attempt (including first, to respect rate limits)
+        backoff = BASE_BACKOFF ** (attempt + 1)
+        logger.debug(f"Gemini attempt {attempt + 1}/{max_retries} — waiting {backoff}s")
+        time.sleep(backoff)
+
         current_temp = 0.4 + (attempt * 0.4) 
         headers = {"Content-Type": "application/json"}
         data = {
@@ -275,7 +282,7 @@ def get_edit_actions(instruction, full_structure, context_pid=None, custom_syste
             response = requests.post(API_URL, headers=headers, json=data, timeout=90)
             
             if response.status_code == 429:
-                print("DEBUG: 429 Too Many Requests - Sleeping 15 seconds")
+                logger.warning("Gemini 429 Too Many Requests — backing off 15s")
                 time.sleep(15)
                 continue
                 
@@ -285,8 +292,7 @@ def get_edit_actions(instruction, full_structure, context_pid=None, custom_syste
             result = response.json()
             text = result['candidates'][0]['content']['parts'][0]['text']
             
-            with open("llm_debug.log", "a") as debug_file:
-                debug_file.write(f"\n--- ATTEMPT {attempt+1} ---\n{text}\n")
+            logger.debug(f"Gemini raw response (attempt {attempt+1}): {text[:500]}...")
             
             try:
                 data_raw = extract_json(text)
@@ -318,14 +324,12 @@ def get_edit_actions(instruction, full_structure, context_pid=None, custom_syste
                         continue
 
                     if DEBUG_LOG:
-                        with open("llm_debug.log", "a") as f:
-                            f.write(f"processing raw_action: {str(raw_action)[:100]}...\n")
+                        logger.debug(f"Processing raw_action: {str(raw_action)[:100]}...")
 
                     repaired = repair_and_validate(raw_action)
                     
                     if DEBUG_LOG:
-                        with open("llm_debug.log", "a") as f:
-                            f.write(f"repaired result: {repaired}\n")
+                        logger.debug(f"Repaired action result: {repaired}")
 
                     if repaired: final_actions.append(repaired)
 
@@ -367,11 +371,11 @@ def get_vision_analysis(prompt, image_data, mime_type):
     try:
         response = requests.post(API_URL, headers=headers, json=data, timeout=90)
         if response.status_code != 200:
-            print(f"Vision API Error: {response.status_code} - {response.text}")
+            logger.error(f"Vision API Error: {response.status_code} — {response.text[:200]}")
             return None
             
         result = response.json()
         return result['candidates'][0]['content']['parts'][0]['text']
     except Exception as e:
-        print(f"Vision Request Failed: {e}")
+        logger.error(f"Vision request failed: {e}")
         return None

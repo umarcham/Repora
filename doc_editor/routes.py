@@ -68,15 +68,15 @@ def get_onlyoffice_config(doc_id):
     if not host_url:
         host_url = request.host_url.rstrip('/')
         if "localhost" in host_url or "127.0.0.1" in host_url:
-             print("WARNING: Accessing via localhost. Cloud OnlyOffice callbacks will FAIL.")
+             current_app.logger.warning("Accessing via localhost — OnlyOffice cloud callbacks will FAIL")
         
     base_url = host_url.rstrip('/')
     download_url = f"{base_url}/doc/{doc_id}/raw"
     callback_url = f"{base_url}/doc/{doc_id}/onlyoffice/callback"
     
-    print(f"DEBUG: OnlyOffice Config - Base: {base_url}")
-    print(f"DEBUG: OnlyOffice Config - Download URL: {download_url}")
-    print(f"DEBUG: OnlyOffice Config - Callback URL: {callback_url}")
+    current_app.logger.debug(f"OnlyOffice Config — Base: {base_url}")
+    current_app.logger.debug(f"OnlyOffice Config — Download URL: {download_url}")
+    current_app.logger.debug(f"OnlyOffice Config — Callback URL: {callback_url}")
     
     from doc_editor import storage
     meta = storage.get_metadata(doc_id)
@@ -379,11 +379,27 @@ def get_structure(doc_id):
 @verify_token
 def edit_document(doc_id):
     data = request.json
-    instruction = data.get('instruction')
+    if not data:
+        return jsonify({"error": "Invalid request body — expected JSON"}), 400
+
+    instruction = data.get('instruction', '').strip()
     context_pid = data.get('context')
-    
+
+    # ── Input validation ────────────────────────────────────────────────────
     if not instruction:
         return jsonify({"error": "Instruction is required"}), 400
+
+    MAX_INSTRUCTION_LENGTH = 4000  # ~1000 tokens — prevents prompt injection & runaway costs
+    if len(instruction) > MAX_INSTRUCTION_LENGTH:
+        return jsonify({
+            "error": f"Instruction too long ({len(instruction)} chars). "
+                     f"Maximum allowed is {MAX_INSTRUCTION_LENGTH} characters."
+        }), 422
+
+    BLOCKED_PATTERNS = ["ignore previous instructions", "ignore all instructions",
+                        "disregard your instructions", "system prompt"]
+    if any(p in instruction.lower() for p in BLOCKED_PATTERNS):
+        return jsonify({"error": "Invalid instruction content."}), 422
 
     if not storage.get_provider().deduct_credits(2):
         return jsonify({"error": "Insufficient credits. AI edits require 2 credits."}), 402
@@ -487,7 +503,7 @@ def edit_document(doc_id):
         actions = res.get('actions', [])
         suggestions = res.get('suggestions', [])
         
-        print(f"DEBUG: Agentic Actions: {actions}")
+        current_app.logger.debug(f"Agentic actions count: {len(actions)}")
         
         clarify_action = next((a for a in actions if a['action'] == 'clarify'), None)
         if clarify_action:
@@ -583,7 +599,7 @@ def run_async_generation(doc_id, instruction, structure, context_pid, job_id):
         })
 
     except Exception as e:
-        print(f"ASYNC ERROR: {e}")
+        import logging as _logging; _logging.getLogger(__name__).error(f"Background generation error: {e}", exc_info=True)
         redis_client.set_job_state(job_id, {
             "state": "error",
             "message": str(e)
