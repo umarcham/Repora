@@ -4,7 +4,7 @@ import json
 from typing import List
 
 # --- CONFIG ---
-GEMINI_API_KEY = "AIzaSyD4QD0FewNKOLs-9-vHhPUrxpeZ28px-iU"
+GEMINI_API_KEY = "GEMINI_API_KEY"
 MODEL_NAME = "gemini-3-flash-preview"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_NAME}:generateContent?key={GEMINI_API_KEY}"
 DEBUG_LOG = False
